@@ -1,4 +1,6 @@
-# CloudBox
+<h1 align="center">
+  <img src=".github/mycloudbox-logo.png" alt="MyCloudBox" width="420">
+</h1>
 
 REST API файлового хранилища в стиле Dropbox, написанный на Go. Файлы хранятся в S3-совместимом хранилище, метаданные и квоты — в PostgreSQL. Проект построен по принципам Clean Architecture.
 
