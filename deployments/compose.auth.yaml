@@ -1,0 +1,20 @@
+# Optional phase 2; use after docker-compose.yml and deployments/compose.gateway.yaml.
+services:
+  auth:
+    build:
+      context: .
+      dockerfile: services/auth/Dockerfile
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      APP_ENV: prod
+      AUTH_ADDR: ":8082"
+      DATABASE_URL: postgres://cloudbox:cloudbox@postgres:5432/cloudbox?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+  gateway:
+    depends_on:
+      auth:
+        condition: service_started
+    environment:
+      AUTH_UPSTREAM: http://auth:8082

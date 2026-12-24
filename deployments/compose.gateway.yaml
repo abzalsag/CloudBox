@@ -1,0 +1,14 @@
+# Run from project root with docker-compose.yml as the first compose file.
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    depends_on:
+      api:
+        condition: service_started
+    environment:
+      GATEWAY_ADDR: ":8081"
+      CLOUDBOX_UPSTREAM: "http://api:8080"
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8081}:8081"

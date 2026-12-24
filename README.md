@@ -33,6 +33,8 @@ REST API файлового хранилища в стиле Dropbox, напис
 
 ## Архитектура
 
+[Схема сервисов и этапы перехода к ним](docs/architecture.md)
+
 ```
 HTTP-слой (Gin)  ->  usecase (бизнес-логика)  ->  repository (PostgreSQL, S3)
 ```
